@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#282564">
 <title>Kit de la charla · IA en L&amp;D · Doris Delgado</title>
-<meta name="description" content="Desbloquea las herramientas de la charla IA en L&amp;D: no automatices el problema equivocado.">
+<meta name="description" content="Recibe las herramientas de la charla IA en L&amp;D: no automatices el problema equivocado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
 <style>
@@ -115,8 +115,8 @@ button.atras{flex:0 0 56px;font:inherit;font-size:22px;font-weight:700;border:2p
   <form class="escena" id="form" novalidate>
     <div class="paso on" id="p0">
       <p class="eyebrow">LO QUE NO CABÍA EN 30 MINUTOS</p>
-      <h1>La charla te dio el criterio. Desbloquea <em>las herramientas</em>.</h1>
-      <p class="lead">Para usarlas el lunes con tu equipo. Te toma 30 segundos.</p>
+      <h1>La charla te dio el criterio. Recibe <em>las herramientas</em>.</h1>
+      <p class="lead">Te llegan a tu correo, para usarlas el lunes con tu equipo. Te toma 30 segundos.</p>
       <div class="acciones"><button class="cta" type="button" id="empezar">Empezar</button></div>
     </div>
 
@@ -202,18 +202,18 @@ button.atras{flex:0 0 56px;font:inherit;font-size:22px;font-weight:700;border:2p
       <label class="check"><input type="checkbox" id="consentimiento" name="consentimiento"><span>Acepto que SOOM Metrix use mis datos para enviarme el kit y el regalo.</span></label>
       <label class="check"><input type="checkbox" id="novedades" name="novedades"><span>También quiero recibir contenidos de Doris y SOOM Metrix sobre IA y aprendizaje.</span></label>
       <p class="error" id="e5" role="alert"></p>
-      <div class="acciones"><button class="atras" type="button" data-ir="4" aria-label="Volver">←</button><button class="cta" type="submit" id="enviar">Desbloquear mi kit</button></div>
+      <div class="acciones"><button class="atras" type="button" data-ir="4" aria-label="Volver">←</button><button class="cta" type="submit" id="enviar">Enviar y recibir mi kit</button></div>
       <p class="nota">Responsable de los datos: SOOM Metrix. Los usamos para enviarte este material y, si lo pides, para contactarte. Puedes pedir que los eliminemos respondiendo al correo en el que recibas el material.</p>
     </div>
 
     <div class="paso" id="p6">
       <div class="sello" aria-hidden="true"></div>
-      <p class="eyebrow" style="margin-top:18px">KIT DESBLOQUEADO</p>
-      <h1 id="tituloGracias">Tu kit ya <em>es tuyo</em></h1>
-      <p class="lead">Ábrelo y guárdalo: úsalo con el próximo pedido de IA que llegue a tu área.</p>
-      <a class="btn primario" id="descarga" href="#" target="_blank" rel="noopener">Abrir el kit</a>
+      <p class="eyebrow" style="margin-top:18px">REGISTRO COMPLETO</p>
+      <h1 id="tituloGracias">Tu kit va <em>en camino</em></h1>
+      <p class="lead">En las próximas horas te lo compartiremos al correo que nos dejaste.</p>
       <ul class="pasos">
-        <li>El regalo llegará a tu correo después del evento.</li>
+        <li>Revisa también tu carpeta de no deseados, por si acaso.</li>
+        <li>El regalo llegará después del evento, al mismo correo.</li>
         <li id="pasoConversar" style="display:none">Te escribiré en los próximos días para coordinar nuestra conversación de 20 minutos.</li>
       </ul>
       <a class="btn linea" id="linkedin" href="#" target="_blank" rel="noopener">Sígueme en LinkedIn</a>
@@ -229,7 +229,6 @@ button.atras{flex:0 0 56px;font:inherit;font-size:22px;font-weight:700;border:2p
 /* ===== Configuración ===== */
 var CONFIG = {
   ENDPOINT: "https://script.google.com/macros/s/AKfycbw9DTI7vn0QatOa5NZugP63IbS1OMTvYr32Az02CvqJ_g3Q8-ZR61qbVjB5BR3RPlF6Pg/exec",   /* URL de la aplicación web de Apps Script (termina en /exec). Sin esto no se guarda nada. */
-  KIT_URL: "https://drive.google.com/file/d/1ikW0L0otGT1bP-yYQ6QSmLqIstAtcddr/view",
   LINKEDIN: "",   /* URL del perfil de LinkedIn */
   EVENTO: "Learning Latam Fest 2026"
 };
@@ -240,9 +239,9 @@ var CONFIG = {
   var form = el("form"), boton = el("enviar");
   var pais = "", pref = "", tema = "", actual = 0, logrado = 0;
   var NOMBRES = ["la plantilla de las 3 preguntas", "la matriz para decidir qué automatizar", "el guion para cuando te pidan «meter IA»", "las fuentes de la charla", "el regalo"];
+  var FINAL = "Tu kit y el regalo ya tienen tu nombre.";
   var ANIMO = ["", "Buen inicio.", "Vas muy bien.", "Ya pasaste la mitad.", "Solo falta un paso.", "Completo."];
   if (CONFIG.LINKEDIN) { el("linkedin").setAttribute("href", CONFIG.LINKEDIN); } else { el("linkedin").style.display = "none"; }
-  if (CONFIG.KIT_URL) { el("descarga").setAttribute("href", CONFIG.KIT_URL); } else { el("descarga").style.display = "none"; }
 
   /* de dónde llega la persona: ?o=linkedin, por ejemplo; si no hay, es el QR de la charla */
   var origen = "QR charla";
@@ -257,7 +256,7 @@ var CONFIG = {
     el("textoAvance").textContent = n === 5 ? "Kit completo" : "Paso " + n + " de 5";
     el("logro").innerHTML = "";
     var b = document.createElement("b"); b.textContent = ANIMO[n] + " ";
-    el("logro").appendChild(b); el("logro").appendChild(document.createTextNode("Desbloqueaste " + NOMBRES[n - 1] + "."));
+    el("logro").appendChild(b); el("logro").appendChild(document.createTextNode(n === 5 ? FINAL : "Aseguraste " + NOMBRES[n - 1] + "."));
   }
   function ir(n) {
     for (var i = 0; i <= 6; i++) { el("p" + i).classList.toggle("on", i === n); }
@@ -337,12 +336,12 @@ var CONFIG = {
   function mostrarGracias(quiereConversar, nombre) {
     avanzar(5);
     var t = el("tituloGracias"); t.innerHTML = "";
-    t.appendChild(document.createTextNode(nombre.split(" ")[0] + ", desbloqueaste "));
-    var em = document.createElement("em"); em.textContent = "tu kit"; t.appendChild(em);
+    t.appendChild(document.createTextNode(nombre.split(" ")[0] + ", tu kit va "));
+    var em = document.createElement("em"); em.textContent = "en camino"; t.appendChild(em);
     if (quiereConversar) { el("pasoConversar").style.display = "block"; }
     ir(6); celebrar();
   }
-  function reactivar() { boton.disabled = false; boton.textContent = "Desbloquear mi kit"; }
+  function reactivar() { boton.disabled = false; boton.textContent = "Enviar y recibir mi kit"; }
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();

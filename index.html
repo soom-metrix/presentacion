@@ -79,6 +79,9 @@ button.atras{flex:0 0 56px;font:inherit;font-size:22px;font-weight:700;border:2p
 .btn{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:18px;padding:17px;border-radius:14px;margin-top:18px}
 .btn.primario{background:#00CCFF;color:#282564}
 .btn.linea{border:2px solid #FDFDFF;color:#FDFDFF;margin-top:12px}
+.redes-t{margin-top:26px;font-size:13px;font-weight:700;letter-spacing:.5px;color:#B9B5E0}
+.redes{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+.redes a{flex:1;min-width:96px;text-align:center;text-decoration:none;font-size:15px;font-weight:700;padding:12px 10px;border-radius:999px;border:2px solid #5A56A0;color:#FDFDFF}
 .pasos{margin-top:18px;list-style:none}
 .pasos li{margin-top:10px;padding-left:14px;border-left:3px solid #F6B143;font-size:15px;color:#D9D6F0}
 .confeti{position:fixed;left:0;top:0;width:100%;height:0;pointer-events:none;z-index:9}
@@ -216,7 +219,13 @@ button.atras{flex:0 0 56px;font:inherit;font-size:22px;font-weight:700;border:2p
         <li>El regalo llegará después del evento, al mismo correo.</li>
         <li id="pasoConversar" style="display:none">Te escribiré en los próximos días para coordinar nuestra conversación de 20 minutos.</li>
       </ul>
-      <a class="btn linea" id="linkedin" href="#" target="_blank" rel="noopener">Sígueme en LinkedIn</a>
+      <a class="btn primario" id="whatsapp" href="#" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+      <p class="redes-t">Síguenos en nuestras redes</p>
+      <div class="redes">
+        <a href="https://www.linkedin.com/company/soom-metrix/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.instagram.com/soommetrix/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/soommetrix" target="_blank" rel="noopener">Facebook</a>
+      </div>
     </div>
   </form>
 
@@ -229,7 +238,7 @@ button.atras{flex:0 0 56px;font:inherit;font-size:22px;font-weight:700;border:2p
 /* ===== Configuración ===== */
 var CONFIG = {
   ENDPOINT: "https://script.google.com/macros/s/AKfycbw9DTI7vn0QatOa5NZugP63IbS1OMTvYr32Az02CvqJ_g3Q8-ZR61qbVjB5BR3RPlF6Pg/exec",   /* URL de la aplicación web de Apps Script (termina en /exec). Sin esto no se guarda nada. */
-  LINKEDIN: "",   /* URL del perfil de LinkedIn */
+  WHATSAPP: "",   /* enlace de WhatsApp (por ejemplo https://wa.me/51XXXXXXXXX). Vacío = no se muestra el botón */
   EVENTO: "Learning Latam Fest 2026"
 };
 
@@ -241,7 +250,7 @@ var CONFIG = {
   var NOMBRES = ["la plantilla de las 3 preguntas", "la matriz para decidir qué automatizar", "el guion para cuando te pidan «meter IA»", "las fuentes de la charla", "el regalo"];
   var FINAL = "Tu kit y el regalo ya tienen tu nombre.";
   var ANIMO = ["", "Buen inicio.", "Vas muy bien.", "Ya pasaste la mitad.", "Solo falta un paso.", "Completo."];
-  if (CONFIG.LINKEDIN) { el("linkedin").setAttribute("href", CONFIG.LINKEDIN); } else { el("linkedin").style.display = "none"; }
+  if (CONFIG.WHATSAPP) { el("whatsapp").setAttribute("href", CONFIG.WHATSAPP); } else { el("whatsapp").style.display = "none"; }
 
   /* de dónde llega la persona: ?o=linkedin, por ejemplo; si no hay, es el QR de la charla */
   var origen = "QR charla";
